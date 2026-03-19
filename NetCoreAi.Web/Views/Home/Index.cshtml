@@ -1,0 +1,353 @@
+﻿@{
+    ViewData["Title"] = "Sesli Okuma Asistanı";
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @@keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .animate-spin {
+            animation: spin 1s linear infinite;
+        }
+
+        .transition-all {
+            transition-property: all;
+            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+            transition-duration: 200ms;
+        }
+    </style>
+</head>
+<body>
+    <div class="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/30 to-indigo-50/40 py-12 px-4">
+        <div class="max-w-4xl mx-auto">
+            <!-- Header -->
+            <div class="text-center mb-12">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 shadow-lg shadow-indigo-500/30 mb-6">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white">
+                        <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                        <line x1="12" x2="12" y1="19" y2="22" />
+                    </svg>
+                </div>
+                <h1 class="text-4xl font-bold text-slate-900 mb-3 tracking-tight">
+                    Sesli Okuma Asistanı
+                </h1>
+                <p class="text-lg text-slate-600 max-w-2xl mx-auto">
+                    Okuyorum ama konuşamıyorum? Bırak ben konuşayım! 🎤
+                </p>
+                <p class="text-sm text-slate-500 mt-2">
+                    Ses dosyanızı yükleyin, sizin için yazıya dökeyim
+                </p>
+            </div>
+
+            <!-- Main Card -->
+            <div class="bg-white rounded-3xl shadow-xl shadow-slate-200/60 border border-slate-100 p-8 md:p-10">
+                <!-- Upload Section -->
+                <div class="mb-8">
+                    <label class="block text-sm font-semibold text-slate-700 mb-3">
+                        Ses Dosyası
+                    </label>
+
+                    <div id="dropZone" class="relative border-2 border-dashed rounded-2xl p-12 text-center transition-all duration-200 border-slate-200 hover:border-slate-300 bg-slate-50/50">
+                        <input type="file" id="fileInput" accept=".mp3,.wav,audio/*" class="hidden" />
+
+                        <div id="uploadPrompt" class="space-y-4">
+                            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-slate-100 text-slate-400">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                    <polyline points="17 8 12 3 7 8" />
+                                    <line x1="12" x2="12" y1="3" y2="15" />
+                                </svg>
+                            </div>
+                            <div>
+                                <p class="text-base font-semibold text-slate-700 mb-1">
+                                    Ses dosyanızı buraya sürükleyin
+                                </p>
+                                <p class="text-sm text-slate-500">
+                                    veya tıklayarak seçin
+                                </p>
+                            </div>
+                            <button id="uploadBtn" type="button" class="inline-flex items-center gap-2 px-6 py-2.5 bg-white border-2 border-slate-200 text-slate-700 font-semibold rounded-xl hover:bg-slate-50 hover:border-slate-300 transition-all">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v2" />
+                                    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+                                    <circle cx="3" cy="17" r="1" />
+                                    <path d="M2 17v-3a4 4 0 0 1 8 0v3" />
+                                    <circle cx="9" cy="17" r="1" />
+                                </svg>
+                                Dosya Yükle
+                            </button>
+                            <p class="text-xs text-slate-400 mt-3">
+                                MP3, WAV desteklenir • Maks 25MB
+                            </p>
+                        </div>
+
+                        <div id="filePreview" class="space-y-4 hidden">
+                            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-indigo-100 text-indigo-600">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v2" />
+                                    <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+                                    <circle cx="3" cy="17" r="1" />
+                                    <path d="M2 17v-3a4 4 0 0 1 8 0v3" />
+                                    <circle cx="9" cy="17" r="1" />
+                                </svg>
+                            </div>
+                            <div>
+                                <p id="fileName" class="text-base font-semibold text-slate-900 mb-1"></p>
+                                <p id="fileSize" class="text-sm text-slate-500"></p>
+                            </div>
+                            <button id="changeFileBtn" type="button" class="text-sm text-indigo-600 font-semibold hover:text-indigo-700 transition-colors">
+                                Dosyayı değiştir
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Error Message -->
+                <div id="errorMessage" class="mb-8 flex items-start gap-3 p-4 bg-red-50 border border-red-100 rounded-xl hidden">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-red-600 flex-shrink-0 mt-0.5">
+                        <circle cx="12" cy="12" r="10" />
+                        <line x1="12" x2="12" y1="8" y2="12" />
+                        <line x1="12" x2="12.01" y1="16" y2="16" />
+                    </svg>
+                    <p id="errorText" class="text-sm text-red-700 font-medium"></p>
+                </div>
+
+                <!-- Action Button -->
+                <button id="convertBtn" type="button" disabled class="w-full py-4 px-6 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-semibold rounded-xl shadow-lg shadow-indigo-500/30 hover:shadow-xl hover:shadow-indigo-500/40 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="2" />
+                        <path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14" />
+                    </svg>
+                    Yazıya Dönüştür
+                </button>
+
+                <!-- Loading State -->
+                <div id="loadingState" class="mt-8 p-8 bg-gradient-to-br from-indigo-50 to-purple-50 rounded-2xl border border-indigo-100 hidden">
+                    <div class="flex flex-col items-center gap-4">
+                        <div class="relative">
+                            <div class="w-12 h-12 border-4 border-indigo-200 border-t-indigo-600 rounded-full animate-spin"></div>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-sm font-semibold text-indigo-900 mb-1">
+                                Ses dosyanız işleniyor
+                            </p>
+                            <p class="text-xs text-indigo-700">
+                                Bu birkaç dakika sürebilir...
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Result Section -->
+                <div id="resultSection" class="mt-8 space-y-4 hidden">
+                    <div class="flex items-center justify-between">
+                        <label class="text-sm font-semibold text-slate-700">
+                            Yazıya Dökülmüş Metin
+                        </label>
+                        <button id="copyBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-slate-700 hover:text-indigo-600 hover:bg-slate-50 rounded-lg transition-all">
+                            <svg id="copyIcon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                            </svg>
+                            <span id="copyText">Kopyala</span>
+                        </button>
+                    </div>
+
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-6 max-h-96 overflow-y-auto">
+                        <p id="transcribedText" class="text-slate-800 leading-relaxed whitespace-pre-wrap font-mono text-sm"></p>
+                    </div>
+
+                    <div class="flex items-center gap-2 text-xs text-slate-500">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-green-600">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                            <polyline points="22 4 12 14.01 9 11.01" />
+                        </svg>
+                        Transkripsiyon başarıyla tamamlandı
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer Info -->
+            <div class="mt-8 text-center">
+                <p class="text-sm text-slate-500">
+                    🎙️ Yapay Zeka Destekli • Birden fazla dil ve aksan desteği
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let selectedFile = null;
+        const fileInput = document.getElementById('fileInput');
+        const dropZone = document.getElementById('dropZone');
+        const uploadPrompt = document.getElementById('uploadPrompt');
+        const filePreview = document.getElementById('filePreview');
+        const fileName = document.getElementById('fileName');
+        const fileSize = document.getElementById('fileSize');
+        const uploadBtn = document.getElementById('uploadBtn');
+        const changeFileBtn = document.getElementById('changeFileBtn');
+        const convertBtn = document.getElementById('convertBtn');
+        const errorMessage = document.getElementById('errorMessage');
+        const errorText = document.getElementById('errorText');
+        const loadingState = document.getElementById('loadingState');
+        const resultSection = document.getElementById('resultSection');
+        const transcribedText = document.getElementById('transcribedText');
+        const copyBtn = document.getElementById('copyBtn');
+        const copyText = document.getElementById('copyText');
+
+        // Format file size
+        function formatFileSize(bytes) {
+            if (bytes < 1024) return bytes + ' B';
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+            return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+        }
+
+        // Show error
+        function showError(message) {
+            errorText.textContent = message;
+            errorMessage.classList.remove('hidden');
+        }
+
+        // Hide error
+        function hideError() {
+            errorMessage.classList.add('hidden');
+        }
+
+        // Handle file selection
+        function handleFileSelect(file) {
+            const validTypes = ['audio/mpeg', 'audio/wav', 'audio/mp3', 'audio/x-wav'];
+            if (!validTypes.includes(file.type) && !file.name.match(/\.(mp3|wav)$/i)) {
+                showError('Lütfen geçerli bir ses dosyası yükleyin (MP3 veya WAV)');
+                return;
+            }
+
+            if (file.size > 25 * 1024 * 1024) {
+                showError('Dosya boyutu 25MB\'den küçük olmalıdır');
+                return;
+            }
+
+            selectedFile = file;
+            fileName.textContent = file.name;
+            fileSize.textContent = formatFileSize(file.size);
+
+            uploadPrompt.classList.add('hidden');
+            filePreview.classList.remove('hidden');
+            convertBtn.disabled = false;
+            hideError();
+            resultSection.classList.add('hidden');
+        }
+
+        // Upload button click
+        uploadBtn.addEventListener('click', () => fileInput.click());
+        changeFileBtn.addEventListener('click', () => fileInput.click());
+
+        // File input change
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files[0]) {
+                handleFileSelect(e.target.files[0]);
+            }
+        });
+
+        // Drag and drop
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('border-slate-200');
+            dropZone.classList.add('border-indigo-500', 'bg-indigo-50/50');
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.add('border-slate-200');
+            dropZone.classList.remove('border-indigo-500', 'bg-indigo-50/50');
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('border-slate-200');
+            dropZone.classList.remove('border-indigo-500', 'bg-indigo-50/50');
+
+            if (e.dataTransfer.files[0]) {
+                handleFileSelect(e.dataTransfer.files[0]);
+            }
+        });
+
+        // Mock transcription
+        async function mockTranscribe(file) {
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                    resolve(`Bu, "${file.name}" adlı ses dosyanızın örnek transkripsiyonudur.\n\nGerçek bir uygulamada, bu metin OpenAI Whisper, Google Speech-to-Text veya Azure Speech Services gibi bir yapay zeka hizmeti tarafından üretilecektir.\n\nTranskripsiyon şunları içerecektir:\n- Doğru konuşma tanıma\n- Noktalama ve biçimlendirme\n- Birden fazla dil desteği\n- Zaman damgaları (isteğe bağlı)\n- Konuşmacı ayrımı (isteğe bağlı)\n\nSes dosyanız başarıyla işlendi. Bu, transkribe edilmiş metnin arayüzde nasıl görüneceğinin bir gösterimidir.`);
+                }, 3000);
+            });
+        }
+
+        // Convert button
+        convertBtn.addEventListener('click', async () => {
+            if (!selectedFile) return;
+
+            convertBtn.disabled = true;
+            convertBtn.innerHTML = `
+                <svg class="animate-spin" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
+                </svg>
+                Ses işleniyor...
+            `;
+            loadingState.classList.remove('hidden');
+            resultSection.classList.add('hidden');
+            hideError();
+
+            try {
+                        const formData = new FormData();
+        formData.append("file", selectedFile);
+
+        const response = await fetch("https://localhost:7158/api/Speech/upload", {
+            method: "POST",
+            body: formData
+        });
+
+        const text = await response.text();
+                transcribedText.textContent = text;
+                resultSection.classList.remove('hidden');
+            } catch (err) {
+                showError('Ses dosyasını transkripsiyonlamak başarısız oldu. Lütfen tekrar deneyin.');
+            } finally {
+                loadingState.classList.add('hidden');
+                convertBtn.disabled = false;
+                convertBtn.innerHTML = `
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="2"/>
+                        <path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/>
+                    </svg>
+                    Yazıya Dönüştür
+                `;
+            }
+        });
+
+        // Copy button
+        copyBtn.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(transcribedText.textContent);
+                copyText.textContent = 'Kopyalandı!';
+                copyText.classList.add('text-green-600');
+                setTimeout(() => {
+                    copyText.textContent = 'Kopyala';
+                    copyText.classList.remove('text-green-600');
+                }, 2000);
+            } catch (err) {
+                console.error('Metni kopyalamak başarısız oldu');
+            }
+        });
+    </script>
+</body>
+</html>
+
+

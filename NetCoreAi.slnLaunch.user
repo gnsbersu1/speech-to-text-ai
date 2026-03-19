@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "Yeni Profil",
+    "Projects": [
+      {
+        "Path": "NetCoreAi.API\\NetCoreAi.API.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "NetCoreAi.Web\\NetCoreAi.Web.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

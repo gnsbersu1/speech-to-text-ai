@@ -1,0 +1,37 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.13.35931.197 d17.13
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NetCoreAi.Project01.DeepGramAIVoice", "NetCoreAi.Project01.DeepGramAIVoice\NetCoreAi.Project01.DeepGramAIVoice.csproj", "{8D706290-EA78-4DC8-89E0-F6A7AAB49A1C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NetCoreAi.API", "NetCoreAi.API\NetCoreAi.API.csproj", "{77240871-38C1-4490-A5DD-E0656A954CEC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NetCoreAi.Web", "NetCoreAi.Web\NetCoreAi.Web.csproj", "{D614F628-2397-4665-ACAF-7FAF89F6CE0A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{8D706290-EA78-4DC8-89E0-F6A7AAB49A1C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8D706290-EA78-4DC8-89E0-F6A7AAB49A1C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8D706290-EA78-4DC8-89E0-F6A7AAB49A1C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8D706290-EA78-4DC8-89E0-F6A7AAB49A1C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{77240871-38C1-4490-A5DD-E0656A954CEC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{77240871-38C1-4490-A5DD-E0656A954CEC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{77240871-38C1-4490-A5DD-E0656A954CEC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{77240871-38C1-4490-A5DD-E0656A954CEC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D614F628-2397-4665-ACAF-7FAF89F6CE0A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D614F628-2397-4665-ACAF-7FAF89F6CE0A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D614F628-2397-4665-ACAF-7FAF89F6CE0A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D614F628-2397-4665-ACAF-7FAF89F6CE0A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {72CF7D5F-A584-42AF-851D-E560507E08D6}
+	EndGlobalSection
+EndGlobal
